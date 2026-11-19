@@ -37,6 +37,14 @@ O pacote **não cria rotas, views, tabelas, nem executa `Auth::attempt()` ou cad
 composer require ueap/laravel-login-guard:^1.0
 ```
 
+> **Observação sobre SSL (GitLab UEAP):** Caso ocorra erro de certificado SSL ao baixar o pacote via HTTPS, você pode optar por uma das alternativas abaixo:
+>
+> - **Desativar a verificação SSL no Git para o domínio do GitLab:**
+>   ```bash
+>   sudo git config --system http."https://gitlab.ueap.edu.br/".sslVerify false
+>   ```
+> - **Configurar chave SSH (recomendado):** configure sua chave SSH seguindo o tutorial da DinfoWiki — [Configurar Chave SSH (Simplificado)](http://dinfowiki.ueap.edu.br/books/gitlab/page/configurar-chave-ssh-simplificado) — e utilize a URL SSH (`git@gitlab.ueap.edu.br:dev/laravel-login-guard.git`) no `composer.json`.
+
 ### 3. (Opcional) Publicar o arquivo de configuração
 ```bash
 php artisan vendor:publish --tag=login-guard-config
